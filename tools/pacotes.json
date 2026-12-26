@@ -1,0 +1,7 @@
+{
+  "base": ["models/0-lite.car","models/1-lite.car","models/2-lite.car","models/3-lite.car","models/4-lite.car","models/5-lite.car","models/contact.bin","surface/onda-p.bin"],
+  "mata": ["models/pass.bin","models/falesia.bin","models/pietra.bin","models/argine.bin","models/ivy.bin","models/sottobosco.bin","models/rami.bin","surface/bosco-p.bin"],
+  "campo": {"de":-720,"ate":6830,"files":["models/villages.bin","models/bridges.bin","models/tunnels.bin","models/lago.bin","models/riva.bin","models/cascata.bin","models/forte.bin","models/ali.bin"]},
+  "terra": ["surface/bosco.bin"],
+  "ondas": ["surface/onda.bin"]
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+baixar/
+temp/
+*.log
+__pycache__/
+testes/saida/
+testes/*.png
+.DS_Store

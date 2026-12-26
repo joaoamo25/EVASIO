@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><base href="/"><meta charset="utf-8"><style>@font-face{font-family:Michroma;src:url(/fontes/michroma.woff2)}body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}</style></head><body><canvas id="c"></canvas><span style="font-family:Michroma;position:absolute">.</span><script type="module">
+import * as T from 'three'
+import {LightRig,fetchMaps} from '/src/light.js'
+import {SunCache} from '/src/sun-cache.js'
+import {Estudio} from '/src/estudio.js'
+import {achaCarro} from '/src/garagem.js'
+const c=document.getElementById('c'),r=new T.WebGLRenderer({canvas:c,antialias:false,alpha:false});r.info.autoReset=false
+r.setSize(innerWidth,innerHeight,false)
+await document.fonts.load('20px Michroma')
+const maps=await fetchMaps(['beads','fields'],null,null),rig=new LightRig(maps);const sombra=new SunCache().maps[0];r.setRenderTarget(sombra);r.clear();r.setRenderTarget(null);rig.u.shadeDepth.value=rig.u.shadeLast.value=sombra.depthTexture
+const e=window.e=new Estudio({r,u:rig.u,data:[null]})
+window.foto=async(id,cor,ang,alto=.17,desvio=0)=>{const k=achaCarro(id);await e.mostra(id,k.cores[cor]);if(e.troca)e.entra();e.luz=1;e.angulo=ang;e.alto=alto;e.desvio=desvio;e.parado=0;e.impulso=0;e.antes=0;e.desenha(0);return {...e.medidas,tri:r.info.render.triangles,cham:r.info.render.calls}}
+window.pronto=true
+</script></body></html>
